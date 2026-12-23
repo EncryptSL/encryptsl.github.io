@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { resolve } from "$app/paths";
     import { page } from "$app/state";
     import menu from "$lib/data/menu.yml";
 
@@ -30,7 +31,7 @@
 <header class="navbar" id="top-nav">
     <div class="navbar-inner">
         <!-- Logo / Iniciály vlevo -->
-        <a href="/" class="nav-brand" onclick={closeMenu}>
+        <a href={resolve("/")} class="nav-brand" onclick={closeMenu}>
             <span class="nav-brand-badge">ENC</span>
             <span>Home</span>
         </a>
