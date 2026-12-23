@@ -1,8 +1,5 @@
 import adapter from '@sveltejs/adapter-static';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
-import { readdirSync, readFileSync } from 'fs';
-import matter from 'gray-matter';
-import path from 'path';
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
