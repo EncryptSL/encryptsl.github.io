@@ -24,8 +24,8 @@
             <div class="footer-text">
                 <span id="footer-text">
                     © <span id="year">{$year}</span>
-                    <a href={resolve("/")} class="text-yellow-300">EncryptSL</a> •
-                    Built with ❤️ using SvelteKit & TailwindCSS
+                    <a href={resolve("/")} class="footer-author">EncryptSL</a> •
+                    Built with ❤️ by power of lifting
                 </span>
             </div>
 

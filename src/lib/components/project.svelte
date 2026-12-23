@@ -28,14 +28,14 @@
                 {/if}
             </a>
 
-            {#if project.wiki}
+            {#if project.docs}
                 <a
-                    href={project.wiki}
+                    href={project.docs}
                     target="_blank"
                     rel="noopener noreferrer"
                     class="project-link"
                 >
-                    <i class="fa-solid fa-book"></i> Documentation
+                    <i class="fa-solid fa-book"></i> Docs
                 </a>
             {/if}
         </article>

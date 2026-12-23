@@ -1,5 +1,25 @@
+@import "@fortawesome/fontawesome-free/css/fontawesome.min.css";
+@import "@fortawesome/fontawesome-free/css/brands.min.css";
+@import "@fortawesome/fontawesome-free/css/solid.min.css";
 @import "tailwindcss";
-@import "@fortawesome/fontawesome-free/css/all.min.css";
+
+@font-face {
+    font-family: "Font Awesome 6 Brands";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("@fortawesome/fontawesome-free/webfonts/fa-brands-400.woff2")
+        format("woff2");
+}
+
+@font-face {
+    font-family: "Font Awesome 6 Free";
+    font-style: normal;
+    font-weight: 900;
+    font-display: swap;
+    src: url("@fortawesome/fontawesome-free/webfonts/fa-solid-900.woff2")
+        format("woff2");
+}
 
 /* Základní proměnné barevné palety (bílá & modrá #1f518f) */
 :root {
@@ -7,7 +27,7 @@
     --bg-card: #ffffff;
     --bg-ice: #e8f1fb;
     --bg-ice-strong: #cfe2f7;
-    --bg-vibrant-coral: #FF6F59;
+    --bg-vibrant-coral: #ff6f59;
     --blue-accent: #1f518f;
     --blue-dark: #163c6b;
     --blue-light: #2b6cb8;
@@ -16,6 +36,7 @@
     --text-light: #64748b;
     --text-white: #ffffff;
     --text-black: #000000;
+    --text-ember: #ffbf00;
     --border-color: #cbd5e1;
     --border-blue: rgba(31, 81, 143, 0.28);
     --linktree-bg-page: #e8f1fb;
@@ -509,6 +530,9 @@ body {
         transform 0.1s ease;
 }
 
+.footer-author {
+    color: var(--text-ember);
+}
 
 .social-links {
     display: flex;
@@ -538,6 +562,41 @@ body {
 
 .hidden {
     display: none !important;
+}
+
+.about-collapsible {
+    width: 100%;
+    border-radius: 0;
+}
+
+.about-preview {
+    margin: 0 0 0.75rem;
+    line-height: 1.65;
+}
+
+.about-toggle {
+    background: transparent;
+    color: var(--accent, #1f518f);
+    border: 1px solid var(--accent, #1f518f);
+    border-radius: 0;
+    padding: 0.35rem 0.75rem;
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.about-toggle:hover {
+    background: var(--accent, #1f518f);
+    color: #fff;
+}
+
+.about-extra {
+    margin-top: 0.9rem;
+}
+
+.about-extra p {
+    margin: 0.8em 0 1em;
+    line-height: 1.75;
 }
 
 /* Responzivní úpravy pro mobilní zařízení */
@@ -648,7 +707,10 @@ body {
     font-size: 0.75rem;
     font-weight: 600;
     cursor: pointer;
-    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    transition:
+        border-color 0.15s ease,
+        color 0.15s ease,
+        background-color 0.15s ease;
 }
 
 .linktree-share-btn:hover,
@@ -748,7 +810,11 @@ body {
 
 /* Hlavní CTA odkaz (Portfolio) */
 .linktree-link--primary {
-    background: linear-gradient(135deg, var(--blue-light), var(--linktree-accent-dark));
+    background: linear-gradient(
+        135deg,
+        var(--blue-light),
+        var(--linktree-accent-dark)
+    );
     color: #ffffff;
     border-color: transparent;
 }
