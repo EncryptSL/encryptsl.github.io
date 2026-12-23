@@ -3,6 +3,15 @@
     import { page } from "$app/state";
     import menu from "$lib/data/menu.yml";
 
+    type ResolvedRoute = Parameters<typeof resolve>[0];
+
+    type MenuLink = {
+        title: string;
+        link: string;
+        icon?: string;
+        class?: string;
+    };
+
     let isOpen = $state(false);
 
     function toggleMenu() {
@@ -13,18 +22,34 @@
         isOpen = false;
     }
 
-    function isLinkActive(href: String) {
-        if (href === "/") {
-            return page.url.pathname === "/";
+    function isExternal(href: string): boolean {
+        return /^https?:\/\//i.test(href);
+    }
+
+    function resolveLink(href?: string | null): string {
+        if (!href) return resolve("/");
+        if (isExternal(href)) return href;
+
+        const pathname = (
+            href.startsWith("/") ? href : `/${href}`
+        ) as ResolvedRoute;
+        return resolve(pathname);
+    }
+
+    function isLinkActive(resolvedHref: string): boolean {
+        const home = resolve("/");
+        if (resolvedHref === home) {
+            return page.url.pathname === home;
         }
         return (
-            page.url.pathname === href ||
-            page.url.pathname.startsWith(`${href}/`)
+            page.url.pathname === resolvedHref ||
+            page.url.pathname.startsWith(`${resolvedHref}/`)
         );
     }
 
-    function isExternal(href: String) {
-        return typeof href === "string" && /^https?:\/\//i.test(href);
+    function getLinkClass(link: MenuLink): string {
+        const custom = typeof link.class === "string" ? link.class.trim() : "";
+        return custom ? `nav-link ${custom}` : "nav-link";
     }
 </script>
 
@@ -41,19 +66,20 @@
             <ul class="nav-links">
                 {#each menu.links as link}
                     {@const external = isExternal(link.link)}
+                    {@const href = resolveLink(link.link)}
+                    {@const active = !external && isLinkActive(href)}
                     <li>
                         <a
-                            href={link.link}
+                            {href}
                             target={external ? "_blank" : undefined}
                             rel={external ? "noopener noreferrer" : undefined}
-                            class={["nav-link", link?.class?.trim()]}
-                            class:active={isLinkActive(link.link)}
-                            aria-current={isLinkActive(link.link)
-                                ? "page"
-                                : undefined}
+                            class={getLinkClass(link)}
+                            class:active
+                            aria-current={active ? "page" : undefined}
                             onclick={closeMenu}
                         >
-                            <i class={link.icon}></i> <span>{link.title}</span>
+                            <i class={link.icon} aria-hidden="true"></i>
+                            <span>{link.title}</span>
                         </a>
                     </li>
                 {/each}
@@ -80,6 +106,7 @@
                         stroke-width="2"
                         stroke-linecap="round"
                         stroke-linejoin="round"
+                        aria-hidden="true"
                     >
                         <line x1="18" y1="6" x2="6" y2="18"></line>
                         <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -94,6 +121,7 @@
                         stroke-width="2"
                         stroke-linecap="round"
                         stroke-linejoin="round"
+                        aria-hidden="true"
                     >
                         <line x1="4" y1="7" x2="20" y2="7"></line>
                         <line x1="4" y1="12" x2="20" y2="12"></line>
@@ -109,16 +137,19 @@
         <div class="mobile-menu open" id="mobile-menu">
             {#each menu.links as link}
                 {@const external = isExternal(link.link)}
+                {@const href = resolveLink(link.link)}
+                {@const active = !external && isLinkActive(href)}
                 <a
-                    href={link.link}
+                    {href}
                     target={external ? "_blank" : undefined}
                     rel={external ? "noopener noreferrer" : undefined}
-                    class={["nav-link", link?.class?.trim()]}
-                    class:active={isLinkActive(link.link)}
-                    aria-current={isLinkActive(link.link) ? "page" : undefined}
+                    class={getLinkClass(link)}
+                    class:active
+                    aria-current={active ? "page" : undefined}
                     onclick={closeMenu}
                 >
-                    <i class={link.icon}></i> <span>{link.title}</span>
+                    <i class={link.icon} aria-hidden="true"></i>
+                    <span>{link.title}</span>
                 </a>
             {/each}
         </div>
