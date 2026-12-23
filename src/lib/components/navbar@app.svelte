@@ -1,73 +1,125 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-  import { fade } from 'svelte/transition';
-	import { page } from '$app/state';
-  import { resolve } from '$app/paths';
-  import menu from "$lib/data/menu.yml";
+    import { page } from "$app/state";
+    import menu from "$lib/data/menu.yml";
 
-  let nameDay = "";
+    let isOpen = $state(false);
 
-  onMount(async () => {
-    try {
-      const response = await fetch('https://svatkyapi.cz/api/day');
-      const data = await response.json();
-      nameDay = data.name;
-    } catch (e) {
-      nameDay = "";
+    function toggleMenu() {
+        isOpen = !isOpen;
     }
-  });
+
+    function closeMenu() {
+        isOpen = false;
+    }
+
+    function isLinkActive(href: String) {
+        if (href === "/") {
+            return page.url.pathname === "/";
+        }
+        return (
+            page.url.pathname === href ||
+            page.url.pathname.startsWith(`${href}/`)
+        );
+    }
+
+    function isExternal(href: String) {
+        return typeof href === "string" && /^https?:\/\//i.test(href);
+    }
 </script>
 
-<div class="w-full border-b border-indigo-500 mb-5">
-  <div class="flex flex-wrap items-end justify-between gap-3 text-sm text-white mb-2">
-
-    <div class="flex flex-col justify-center leading-tight pb-1">
-      <span class="text-[9px] uppercase tracking-tighter text-gray-500 font-bold">
-        Today is his name day
-      </span>
-      {#if nameDay}
-        <span in:fade class="text-sky-400 text-sm font-extrabold leading-none">
-          {nameDay}
-        </span>
-      {:else}
-        <span class="text-gray-700 text-xs animate-pulse">Loading...</span>
-      {/if}
-    </div>
-
-    <div class="flex flex-wrap justify-end gap-3 pb-1">
-      {#if !page.url.pathname.endsWith(`${resolve("/")}`)}
-        <div class="relative group inline-flex justify-center items-center">
-          <a href="{resolve("/")}" class="rounded bg-blue-500 px-2 py-1 hover:bg-blue-600 transition flex items-center gap-2">
-            <i class="fa-solid fa-home"></i> <span>Home</span>
-          </a>
-        </div>
-      {/if}
-
-      {#if !page.url.pathname.endsWith(`${resolve("/projects")}`)}
-        <div class="relative group inline-flex justify-center items-center">
-          <a href="{resolve("/projects")}" class="rounded bg-blue-500 px-2 py-1 hover:bg-blue-600 transition flex items-center gap-2">
-            <i class="fa-solid fa-folder"></i> <span>Projects</span>
-          </a>
-        </div>
-      {/if}
-
-      <div class="relative group inline-flex justify-center items-center">
-        <a href="{resolve("/links")}" class="rounded bg-green-600/80 px-2 py-1 hover:bg-green-600 transition flex items-center gap-2">
-          <i class="fa-brands fa-linktree"></i> <span>Linktree</span>
+<header class="navbar" id="top-nav">
+    <div class="navbar-inner">
+        <!-- Logo / Iniciály vlevo -->
+        <a href="/" class="nav-brand" onclick={closeMenu}>
+            <span class="nav-brand-badge">ENC</span>
+            <span>Home</span>
         </a>
-      </div>
 
-      {#each menu.links as link}
-        <div class="relative group inline-flex justify-center items-center">
-          <a
-            href={link.link}
-            target="_blank"
-            class="rounded {link.background} px-2 py-1 hover:brightness-110 transition flex items-center gap-2"
-          >
-            <i class={link.icon}></i> <span>{link.title}</span>
-          </a>
+        <!-- Desktop navigační odkazy -->
+        <nav aria-label="Hlavní navigace">
+            <ul class="nav-links">
+                {#each menu.links as link}
+                    {@const external = isExternal(link.link)}
+                    <li>
+                        <a
+                            href={link.link}
+                            target={external ? "_blank" : undefined}
+                            rel={external ? "noopener noreferrer" : undefined}
+                            class={["nav-link", link?.class?.trim()]}
+                            class:active={isLinkActive(link.link)}
+                            aria-current={isLinkActive(link.link)
+                                ? "page"
+                                : undefined}
+                            onclick={closeMenu}
+                        >
+                            <i class={link.icon}></i> <span>{link.title}</span>
+                        </a>
+                    </li>
+                {/each}
+            </ul>
+        </nav>
+
+        <!-- Rychlá akce + mobilní přepínač -->
+        <div class="nav-actions">
+            <button
+                type="button"
+                class="mobile-toggle"
+                aria-label={isOpen ? "Zavřít menu" : "Otevřít menu"}
+                aria-expanded={isOpen}
+                aria-controls="mobile-menu"
+                onclick={toggleMenu}
+            >
+                {#if isOpen}
+                    <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                {:else}
+                    <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <line x1="4" y1="7" x2="20" y2="7"></line>
+                        <line x1="4" y1="12" x2="20" y2="12"></line>
+                        <line x1="4" y1="17" x2="20" y2="17"></line>
+                    </svg>
+                {/if}
+            </button>
         </div>
-      {/each}
     </div>
-  </div>
-</div>
+
+    <!-- Mobilní rozbalovací menu -->
+    {#if isOpen}
+        <div class="mobile-menu open" id="mobile-menu">
+            {#each menu.links as link}
+                {@const external = isExternal(link.link)}
+                <a
+                    href={link.link}
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noopener noreferrer" : undefined}
+                    class={["nav-link", link?.class?.trim()]}
+                    class:active={isLinkActive(link.link)}
+                    aria-current={isLinkActive(link.link) ? "page" : undefined}
+                    onclick={closeMenu}
+                >
+                    <i class={link.icon}></i> <span>{link.title}</span>
+                </a>
+            {/each}
+        </div>
+    {/if}
+</header>

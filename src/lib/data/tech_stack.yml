@@ -1,0 +1,9 @@
+skills:
+  - title: PHP
+    highlight: "highlight"
+  - title: KOTLIN
+    highlight: "highlight"
+  - title: MariaDB / MySQL
+  - title: Nette
+    highlight: "highlight"
+  - title: Linux

@@ -1,116 +1,863 @@
 @import "tailwindcss";
-@import '@fortawesome/fontawesome-free/css/all.min.css';
+@import "@fortawesome/fontawesome-free/css/all.min.css";
+
+/* Základní proměnné barevné palety (bílá & modrá #1f518f) */
+:root {
+    --bg-page: #f4f8fc;
+    --bg-card: #ffffff;
+    --bg-ice: #e8f1fb;
+    --bg-ice-strong: #cfe2f7;
+    --bg-vibrant-coral: #FF6F59;
+    --blue-accent: #1f518f;
+    --blue-dark: #163c6b;
+    --blue-light: #2b6cb8;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --text-light: #64748b;
+    --text-white: #ffffff;
+    --text-black: #000000;
+    --border-color: #cbd5e1;
+    --border-blue: rgba(31, 81, 143, 0.28);
+    --linktree-bg-page: #e8f1fb;
+    --linktree-bg-card: #ffffff;
+    --linktree-bg-hover: #cfe2f7;
+    --linktree-text-main: #0f172a;
+    --linktree-text-muted: #475569;
+    --linktree-accent: #1f518f;
+    --linktree-accent-dark: #163c6b;
+    --linktree-accent-soft: #cfe2f7;
+    --linktree-border: #cbd5e1;
+    --linktree-border-accent: #7fa8d8;
+    --linktree-shadow: 0 12px 30px -12px rgba(22, 60, 107, 0.24);
+}
+
+/* Reset a plynulé scrollování */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    font-family:
+        "Inter",
+        -apple-system,
+        BlinkMacSystemFont,
+        sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+}
 
 body {
-  font-family: "Inter", sans-serif !important;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 16px 40px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    background: var(--blue-accent);
 }
 
-body.clean-background {
-  background: rgb(36 43 53);
+::selection {
+    background-color: var(--bg-ice-strong);
+    color: var(--blue-dark);
 }
 
-body.linktree-background {
-  background: url("@assets/linktree.webp") no-repeat center center fixed;
-  background: #16262e;
-  background-size: cover;
+/* Kontejner pro navigaci a hlavní bento kartu */
+.layout-wrapper {
+    width: 100%;
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
 }
 
-.markdown {
-  line-height: 1.7;
-  font-size: 1rem;
-  color: #e0e0e0;
+/* 1. KOMPAKTNÍ STICKY NAVIGACE */
+.navbar {
+    position: sticky;
+    top: 14px;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    border-radius: 0;
+    padding: 10px 16px;
+    box-shadow: 0 6px 20px -6px rgba(15, 23, 42, 0.18);
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
-.markdown h1,
-.markdown h2,
-.markdown h3 {
-  color: #f0c040;
-  margin-top: 1.5rem;
-  margin-bottom: 0.5rem;
-  font-weight: bold;
-  text-transform: uppercase;
-  border-bottom: 1px solid #333;
-  padding-bottom: 0.3rem;
+.navbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
 }
 
-.markdown h1 {
-  font-size: 1.8rem;
-}
-.markdown h2 {
-  font-size: 1.5rem;
-}
-.markdown h3 {
-  font-size: 1.3rem;
+.navbar-inner > nav {
+    margin-left: auto;
 }
 
-.markdown p {
-  margin-bottom: 1rem;
+.nav-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: -0.01em;
 }
 
-.markdown a {
-  color: #f0c040;
-  text-decoration: underline;
-}
-.markdown a:hover {
-  color: #ffd966;
-}
-
-.markdown ul,
-.markdown ol {
-  padding-left: 1.5rem;
-  margin-bottom: 1rem;
-}
-
-.markdown li {
-  margin-bottom: 0.5rem;
+.nav-brand-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 0;
+    background-color: var(--blue-accent);
+    color: #ffffff;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.markdown blockquote {
-  border-left: 4px solid #f0c040;
-  padding-left: 1rem;
-  color: #ccc;
-  font-style: italic;
-  margin: 1rem 0;
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
-.markdown code {
-  background-color: #1c1e22;
-  color: #00ffcc;
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-family: "Courier New", monospace;
+.nav-link {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 0;
+    transition: all 0.2s ease;
 }
 
-.markdown pre {
-  background-color: #1c1e22;
-  padding: 1rem;
-  border-radius: 6px;
-  overflow-x: auto;
-  margin-bottom: 1.5rem;
+.nav-link:hover {
+    color: var(--blue-accent);
+    background-color: var(--bg-ice);
 }
 
-.markdown img {
-  max-width: 100%;
-  border-radius: 6px;
-  margin: 1rem 0;
+.nav-link.active {
+    color: var(--blue-dark);
+    background-color: var(--bg-ice-strong);
+    font-weight: 600;
 }
 
-.glass {
-  backdrop-filter: blur(10px);
-  background-color: rgba(255, 255, 255, 0.1);
+.nav-link.donate:hover {
+    color: var(--text-white);
+    background-color: var(--bg-vibrant-coral);
 }
 
-.bg-slate-800\/60 {
-  background-color: rgb(30 41 59 / 0.6);
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
-.linktree-card:hover {
-  box-shadow: 0 0 15px 3px rgba(14, 208, 233, 0.6);
-  transform: scale(1.01);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  will-change: transform, box-shadow;
+.nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    background-color: var(--bg-ice);
+    color: var(--blue-dark);
+    border: 1px solid var(--border-blue);
+    padding: 6px 12px;
+    border-radius: 0;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
 }
 
-footer {
-  border: 1px solid rgba(255, 255, 255, 0.2);
+.nav-cta:hover {
+    background-color: var(--blue-accent);
+    color: #ffffff;
+    border-color: var(--blue-accent);
+}
+
+/* Mobilní hamburger tlačítko */
+.mobile-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 0;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mobile-toggle:hover {
+    border-color: var(--blue-accent);
+    color: var(--blue-accent);
+    background-color: var(--bg-ice);
+}
+
+.mobile-menu {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 12px;
+    margin-top: 10px;
+    border-top: 1px solid var(--border-color);
+}
+
+.mobile-menu.open {
+    display: flex;
+}
+
+.mobile-menu .nav-link {
+    display: block;
+    padding: 10px 12px;
+}
+
+/* 2. HLAVNÍ BENTO KARTA */
+.bento-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 0;
+    box-shadow:
+        0 14px 32px -8px rgba(15, 23, 42, 0.22),
+        0 4px 12px -2px rgba(22, 60, 107, 0.14);
+    overflow: hidden;
+}
+
+.card-section {
+    padding: 28px 32px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.card-section:last-child {
+    border-bottom: none;
+}
+
+/* Hero / O mně */
+.hero-section {
+    background: linear-gradient(180deg, var(--bg-ice) 0%, var(--bg-card) 100%);
+}
+
+.hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.profile-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 0;
+    background-color: var(--blue-accent);
+    color: #ffffff;
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 700;
+    font-size: 1.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(22, 60, 107, 0.28);
+    border: 3px solid var(--bg-ice-strong);
+}
+
+.profile-name {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.profile-role {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.85rem;
+    color: var(--blue-accent);
+    font-weight: 500;
+    margin-top: 4px;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 0;
+    background-color: var(--bg-ice);
+    border: 1px solid var(--border-blue);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--blue-dark);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 0;
+    background-color: var(--blue-accent);
+    box-shadow: 0 0 0 3px var(--bg-ice-strong);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.65;
+        transform: scale(0.92);
+    }
+}
+
+.hero-bio {
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    line-height: 1.65;
+}
+
+/* Nadpisy sekcí */
+.section-label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-light);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.section-label span {
+    color: var(--blue-accent);
+}
+
+/* Tech Stack */
+.skills-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skill-pill {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 0;
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    transition: all 0.18s ease;
+}
+
+.skill-pill:hover {
+    border-color: var(--blue-accent);
+    color: var(--blue-dark);
+    background-color: var(--bg-ice);
+    transform: translateY(-1px);
+}
+
+.skill-pill.highlight {
+    background-color: var(--bg-ice);
+    color: var(--blue-dark);
+    border-color: var(--border-blue);
+    font-weight: 600;
+}
+
+/* Projekty */
+.projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.project-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 18px;
+    border-radius: 0;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    transition: all 0.2s ease;
+}
+
+.project-row:hover {
+    border-color: var(--blue-accent);
+    background-color: rgba(232, 241, 251, 0.55);
+}
+
+.project-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.project-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.project-row:hover .project-title {
+    color: var(--blue-dark);
+}
+
+.metric-badge {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 0;
+    background-color: var(--bg-ice-strong);
+    color: var(--blue-dark);
+}
+
+.project-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 0;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-page);
+    color: var(--text-muted);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.project-link:hover {
+    border-color: var(--blue-accent);
+    color: var(--blue-accent);
+    background-color: var(--bg-card);
+}
+
+/* Kontakt / Footer */
+.contact-footer {
+    background-color: var(--bg-ice);
+    padding: 22px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.footer-text {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 0;
+    border: none;
+    background-color: var(--blue-accent);
+    color: #ffffff;
+    font-family: "Inter", sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(22, 60, 107, 0.26);
+    transition:
+        background-color 0.2s ease,
+        transform 0.1s ease;
+}
+
+
+.social-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.social-icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 0;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.social-icon-btn:hover {
+    border-color: var(--blue-accent);
+    color: var(--blue-accent);
+    transform: translateY(-2px);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Responzivní úpravy pro mobilní zařízení */
+@media (max-width: 640px) {
+    .nav-links,
+    .nav-cta {
+        display: none;
+    }
+
+    .navbar-inner > nav {
+        display: none;
+    }
+
+    .mobile-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .card-section {
+        padding: 22px 20px;
+    }
+
+    .project-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .contact-footer {
+        padding: 20px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .footer-text {
+        width: 100%;
+    }
+
+    .social-links {
+        justify-content: center;
+    }
+}
+
+/* 3. LINKTREE */
+.linktree-page {
+    min-height: 100vh;
+    width: 100%;
+    color: var(--linktree-text-main);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 2.5rem 1rem;
+    border-radius: 0;
+}
+
+.linktree-container {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Hlavička profilu */
+.linktree-profile {
+    position: relative;
+    background: var(--linktree-bg-card);
+    border: 1px solid var(--linktree-border);
+    border-radius: 0;
+    padding: 1.25rem 1.35rem 1.45rem;
+    text-align: center;
+    box-shadow: var(--linktree-shadow);
+}
+
+.linktree-profile-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+}
+
+.linktree-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--linktree-accent-dark);
+    background: var(--linktree-accent-soft);
+}
+
+.linktree-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 0;
+    background: var(--linktree-accent);
+}
+
+.linktree-share-btn {
+    padding: 0.28rem 0.68rem;
+    border-radius: 0;
+    border: 1px solid var(--linktree-border);
+    background: var(--linktree-bg-card);
+    color: var(--linktree-text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.linktree-share-btn:hover,
+.linktree-share-btn:focus-visible {
+    border-color: var(--linktree-accent);
+    color: var(--linktree-accent-dark);
+    background: var(--linktree-bg-page);
+    outline: none;
+}
+
+.linktree-avatar {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 1rem;
+    border-radius: 0;
+    padding: 0;
+    object-fit: cover;
+    display: block;
+    border: 3px solid var(--linktree-accent-soft);
+    box-shadow: 0 8px 20px -10px rgba(22, 60, 107, 0.4);
+}
+
+.linktree-name {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.linktree-handle {
+    margin: 0.25rem 0 0.75rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--linktree-accent-dark);
+}
+
+.linktree-bio {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--linktree-text-muted);
+}
+
+/* Seznam odkazů */
+.linktree-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.linktree-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    width: 100%;
+    padding: 0.8rem 1rem;
+    background: var(--linktree-bg-card);
+    color: var(--linktree-text-main);
+    text-decoration: none;
+    border: 1px solid var(--linktree-border);
+    border-radius: 0;
+    box-shadow: 0 4px 14px -6px rgba(15, 23, 42, 0.14);
+    transition:
+        transform 0.16s ease,
+        border-color 0.16s ease,
+        background-color 0.16s ease,
+        box-shadow 0.16s ease;
+}
+
+.linktree-link:hover,
+.linktree-link:focus-visible {
+    transform: translateY(-2px);
+    border-color: var(--linktree-accent);
+    background: var(--linktree-bg-page);
+    box-shadow: var(--linktree-shadow);
+    outline: none;
+}
+
+.linktree-link:active {
+    transform: translateY(0);
+}
+
+/* Zvýrazněný odkaz (featured ze social.yml) */
+.linktree-link--featured {
+    background: var(--linktree-accent);
+    color: #ffffff;
+    border-color: var(--linktree-accent);
+}
+
+.linktree-link--featured:hover,
+.linktree-link--featured:focus-visible {
+    background: var(--linktree-accent-dark);
+    border-color: var(--linktree-accent-dark);
+    color: #ffffff;
+}
+
+/* Hlavní CTA odkaz (Portfolio) */
+.linktree-link--primary {
+    background: linear-gradient(135deg, var(--blue-light), var(--linktree-accent-dark));
+    color: #ffffff;
+    border-color: transparent;
+}
+
+.linktree-link--primary:hover,
+.linktree-link--primary:focus-visible {
+    color: #ffffff;
+    border-color: transparent;
+    filter: brightness(0.96);
+}
+
+.linktree-link.active,
+.linktree-link[aria-current="page"] {
+    border-color: var(--linktree-accent);
+    background: var(--linktree-accent-soft);
+}
+
+.linktree-link-content {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-width: 0;
+}
+
+.linktree-link-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 0;
+    background: var(--linktree-accent-soft);
+    color: var(--linktree-accent-dark);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.linktree-link--featured .linktree-link-icon,
+.linktree-link--primary .linktree-link-icon {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+.linktree-link-text {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    min-width: 0;
+}
+
+.linktree-link-title {
+    font-size: 0.96rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-transform: none;
+    letter-spacing: -0.01em;
+}
+
+.linktree-link-subtitle {
+    font-size: 0.8rem;
+    color: var(--linktree-text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.linktree-link--featured .linktree-link-subtitle,
+.linktree-link--primary .linktree-link-subtitle {
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.linktree-link-arrow {
+    font-size: 1rem;
+    color: var(--linktree-accent-dark);
+    transition: transform 0.16s ease;
+    flex-shrink: 0;
+}
+
+.linktree-link:hover .linktree-link-arrow {
+    transform: translateX(3px);
+}
+
+.linktree-link--featured .linktree-link-arrow,
+.linktree-link--primary .linktree-link-arrow {
+    color: #ffffff;
+}
+
+.linktree-link.linktree-link--primary:hover,
+.linktree-link.linktree-link--primary:focus-visible {
+    background: var(--blue-dark);
+    border-color: var(--blue-dark);
+    color: #ffffff;
+    filter: none;
+}
+
+.linktree-link.linktree-link--primary:hover .linktree-link-subtitle,
+.linktree-link.linktree-link--primary:focus-visible .linktree-link-subtitle {
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.linktree-link.linktree-link--primary:hover .linktree-link-arrow,
+.linktree-link.linktree-link--primary:focus-visible .linktree-link-arrow {
+    color: #ffffff;
+}
+
+/* Patička */
+.linktree-footer {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--bg-ice-strong);
+    margin: 0.5rem 0 0;
 }
