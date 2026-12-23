@@ -1,5 +1,4 @@
 <script>
-    import "../../app.css";
     import { resolve } from "$app/paths";
     import { year } from "$lib/age";
 
