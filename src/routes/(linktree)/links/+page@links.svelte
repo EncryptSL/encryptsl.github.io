@@ -21,7 +21,7 @@
       />
 
       <h1 class="linktree-name">EncryptSL</h1>
-      <p class="linktree-handle">@EncryptSL</p>
+      <p class="linktree-handle">@encryptsl</p>
       <p class="linktree-bio">Software developer</p>
     </header>
 
