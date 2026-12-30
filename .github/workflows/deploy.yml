@@ -1,44 +1,51 @@
+
 name: Deploy to GitHub Pages
 
 on:
   push:
     branches: ['master']
 
+permissions:
+  contents: read
+  pages: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
   build_site:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: read
-      id-token: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
+
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v6
 
       - name: Build
         env:
-          BASE_PATH: ''
-        run: npm run build
-
-      - name: Verify build output
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: |
-          ls -la build/
+          npm run build
           test -f build/index.html
           test -f build/404.html
 
       - name: Upload Artifacts
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: 'build/'
+          include-hidden-files: true
 
   deploy:
     needs: build_site
@@ -52,4 +59,4 @@ jobs:
     steps:
       - name: Deploy
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
