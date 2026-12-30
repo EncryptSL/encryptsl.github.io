@@ -2,11 +2,9 @@
     import { age, year } from "$lib/age";
     import DiscordStatusBadge from "$lib/components/DiscordStatusBadge.svelte";
     import Seo from "$lib/components/Seo.svelte";
+    import Terminal from "$lib/components/Terminal.svelte";
     import Project from "$lib/components/project.svelte";
     import Techstack from "$lib/components/techstack.svelte";
-    import { slide } from "svelte/transition";
-
-    let isOpen = false;
 </script>
 
 <Seo
@@ -41,43 +39,29 @@
         />
     </div>
     <div class="hero-bio">
-        <p class="leading-relaxed text-base md:text-lg mt-4">
-            My hobbies are
-            <strong class="text-purple-400 font-bold">
-                mountain climbing
-            </strong>,
-            <strong class="text-purple-400 font-bold">gym fitness</strong>,
-            <strong class="text-purple-400 font-bold">via ferratas</strong>, and
-            <strong class="text-purple-400 font-bold">alpinism</strong>.
-        </p>
-        <button
-            type="button"
-            class="about-toggle"
-            aria-expanded={isOpen}
-            on:click={() => (isOpen = !isOpen)}
-        >
-            I want to know much more
-        </button>
-    </div>
-
-    <div class="about-collapsible">
-        {#if isOpen}
-            <div class="about-extra" transition:slide={{ duration: 220 }}>
-                <p>
-                    I started programming around the age of fifteen, when I
-                    wanted to build my first website. Running a Minecraft server
-                    pushed me to learn how to create custom plugins and
-                    websites. I started with plain PHP and gradually moved on to
-                    the Nette framework. Thanks to Minecraft, I can now program
-                    in both Java and Kotlin.
+        <Terminal title="encryptsl@dev:~">
+            <p data-cmd>cat hobbies.txt</p>
+            <p data-out class="leading-relaxed text-base md:text-lg mt-4">
+                My hobbies are
+                <strong class="text-purple-400 font-bold">mountain climbing</strong>,
+                <strong class="text-purple-400 font-bold">gym fitness</strong>,
+                <strong class="text-purple-400 font-bold">via ferratas</strong>, and
+                <strong class="text-purple-400 font-bold">alpinism</strong>.
+            </p>
+            <svelte:fragment slot="more">
+                <p data-cmd>cat about_me.txt</p>
+                <p data-out>
+                    I started programming around the age of fifteen, when I wanted to build my first website.
+                    Running a Minecraft server pushed me to learn how to create custom plugins and websites.
+                    I started with plain PHP and gradually moved on to the Nette framework.
                 </p>
-                <p>
-                    When I'm away from the keyboard, you'll usually find me in
-                    the mountains — hiking, climbing via ferratas, or getting
-                    into alpinism — or training at the gym.
+                <p data-out>
+                    Thanks to Minecraft, I can now program in both Java and Kotlin.
+                    When I'm away from the keyboard, you'll usually find me in the mountains — hiking,
+                    climbing via ferratas, or getting into alpinism — or training at the gym.
                 </p>
-            </div>
-        {/if}
+            </svelte:fragment>
+        </Terminal>
     </div>
 </section>
 
