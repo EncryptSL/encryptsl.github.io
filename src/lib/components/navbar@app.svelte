@@ -62,7 +62,7 @@
         </a>
 
         <!-- Desktop navigační odkazy -->
-        <nav aria-label="Hlavní navigace">
+        <nav aria-label="Main navigation">
             <ul class="nav-links">
                 {#each menu.links as link}
                     {@const external = isExternal(link.link)}
