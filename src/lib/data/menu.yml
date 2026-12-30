@@ -1,9 +1,9 @@
 links:
-  - title: Linktree
-    link: /links
-    icon: fa-brands fa-linktree
+    - title: Linktree
+      link: /links
+      icon: fa-brands fa-linktree
 
-  - title: Donate
-    link: https://ko-fi.com/encryptsl
-    class: 'nav-link donate'
-    icon: fa-solid fa-mug-hot
+    - title: Donate
+      link: https://ko-fi.com/encryptsl
+      class: "nav-link donate"
+      icon: fa-solid fa-mug-hot

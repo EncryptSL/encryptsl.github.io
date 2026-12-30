@@ -1,17 +1,17 @@
 links:
-  - title: YouTube
-    link: https://www.youtube.com/@encryptsl
-    icon: fa-brands fa-youtube
-    background: "bg-red-500 hover:bg-red-600 active:bg-red-700"
-  - title: GitHub
-    link: https://github.com/encryptsl
-    icon: fa-brands fa-github
-    background: "bg-gray-800 hover:bg-gray-700 active:bg-gray-800"
-  - title: "MY SPOTIFY PLAYLIST"
-    link: https://open.spotify.com/playlist/1VVIq6QbfhtGB3xaAr5CpQ?si=747da760a797462c
-    icon: fa-brands fa-spotify
-    background: "bg-green-500 hover:bg-green-600 active:bg-green-700"
-  - title: "SUPPORT ME ON KO-FI!"
-    link: https://ko-fi.com/encryptsl
-    icon: fa-solid fa-mug-hot
-    background: "bg-pink-500 hover:bg-pink-600 active:bg-pink-700"
+    - title: YouTube
+      link: https://www.youtube.com/@encryptsl
+      icon: fa-brands fa-youtube
+      background: "bg-red-500 hover:bg-red-600 active:bg-red-700"
+    - title: GitHub
+      link: https://github.com/encryptsl
+      icon: fa-brands fa-github
+      background: "bg-gray-800 hover:bg-gray-700 active:bg-gray-800"
+    - title: "MY SPOTIFY PLAYLIST"
+      link: https://open.spotify.com/playlist/1VVIq6QbfhtGB3xaAr5CpQ?si=747da760a797462c
+      icon: fa-brands fa-spotify
+      background: "bg-green-500 hover:bg-green-600 active:bg-green-700"
+    - title: "SUPPORT ME ON KO-FI!"
+      link: https://ko-fi.com/encryptsl
+      icon: fa-solid fa-mug-hot
+      background: "bg-pink-500 hover:bg-pink-600 active:bg-pink-700"

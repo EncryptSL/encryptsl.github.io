@@ -10,13 +10,3 @@ projects:
     url: https://mcishop.mzf.cz
     status: active
     description: PHP minecraft item webshop created in NF
-
-  - name: CensorReloaded
-    url: https://www.spigotmc.org/resources/censor-reloaded-advanced-chat-filter.14752
-    status: archived
-    description: Java Bukkit Chat Control plugin
-
-  - name: GameMax Revolt Showcase
-    url: https://www.youtube.com/shorts/062Igi5guz0
-    status: archived
-    description: My current PC case

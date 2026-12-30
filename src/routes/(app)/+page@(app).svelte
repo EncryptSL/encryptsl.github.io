@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { age, year } from "$lib/age";
+    import { age } from "$lib/age";
     import DiscordStatusBadge from "$lib/components/DiscordStatusBadge.svelte";
     import Seo from "$lib/components/Seo.svelte";
     import Terminal from "$lib/components/Terminal.svelte";
@@ -27,7 +27,7 @@
             </div>
             <div>
                 <h1 class="profile-name">
-                    Hi, I'm EncryptSL 👋 <strong>{$age}</strong> years old
+                    Hi, I'm EncryptSL 👋 <strong>{age}</strong> years old
                 </h1>
                 <p class="profile-role">Software Developer</p>
             </div>
@@ -43,22 +43,28 @@
             <p data-cmd>cat hobbies.txt</p>
             <p data-out class="leading-relaxed text-base md:text-lg mt-4">
                 My hobbies are
-                <strong class="text-purple-400 font-bold">mountain climbing</strong>,
+                <strong class="text-purple-400 font-bold">
+                    mountain climbing
+                </strong>,
                 <strong class="text-purple-400 font-bold">gym fitness</strong>,
-                <strong class="text-purple-400 font-bold">via ferratas</strong>, and
+                <strong class="text-purple-400 font-bold">via ferratas</strong>,
+                and
                 <strong class="text-purple-400 font-bold">alpinism</strong>.
             </p>
             <svelte:fragment slot="more">
                 <p data-cmd>cat about_me.txt</p>
                 <p data-out>
-                    I started programming around the age of fifteen, when I wanted to build my first website.
-                    Running a Minecraft server pushed me to learn how to create custom plugins and websites.
-                    I started with plain PHP and gradually moved on to the Nette framework.
+                    I started programming around the age of fifteen, when I
+                    wanted to build my first website. Running a Minecraft server
+                    pushed me to learn how to create custom plugins and
+                    websites. I started with plain PHP and gradually moved on to
+                    the Nette framework.
                 </p>
                 <p data-out>
-                    Thanks to Minecraft, I can now program in both Java and Kotlin.
-                    When I'm away from the keyboard, you'll usually find me in the mountains — hiking,
-                    climbing via ferratas, or getting into alpinism — or training at the gym.
+                    Thanks to Minecraft, I can now program in both Java and
+                    Kotlin. When I'm away from the keyboard, you'll usually find
+                    me in the mountains — hiking, climbing via ferratas, or
+                    getting into alpinism — or training at the gym.
                 </p>
             </svelte:fragment>
         </Terminal>

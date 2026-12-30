@@ -38,21 +38,26 @@
 </svelte:head>
 
 <main class="error-shell">
-	<section class="error-card" aria-labelledby="error-title">
-		<p class="error-code">{page.status}</p>
-		<h1 id="error-title">
-			{page.status === 404 ? "This page not found" : "Something is wrong"}
-		</h1>
-		<p class="error-copy">
-			{page.error?.message || "The requested path does not exist or has been moved."}
-		</p>
-		<code class="error-path">{page.url.pathname}</code>
+    <section class="error-card" aria-labelledby="error-title">
+        <p class="error-code">{page.status}</p>
+        <h1 id="error-title">
+            {page.status === 404 ? "This page not found" : "Something is wrong"}
+        </h1>
+        <p class="error-copy">
+            {page.error?.message ||
+                "The requested path does not exist or has been moved."}
+        </p>
+        <code class="error-path">{page.url.pathname}</code>
 
-		<div class="error-actions">
-			<a href={homeHref} class="error-action error-action--primary">Back to home</a>
-			<a href={linksHref} class="error-action error-action--secondary">Linktree</a>
-		</div>
-	</section>
+        <div class="error-actions">
+            <a href={homeHref} class="error-action error-action--primary">
+                Back to home
+            </a>
+            <a href={linksHref} class="error-action error-action--secondary">
+                Linktree
+            </a>
+        </div>
+    </section>
 </main>
 
 <style>

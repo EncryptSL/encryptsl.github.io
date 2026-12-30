@@ -1,7 +1,6 @@
 <script>
     import { resolve } from "$app/paths";
     import { year } from "$lib/age";
-
     import Navbar from "$lib/components/navbar@app.svelte";
     import { onMount } from "svelte";
 
@@ -23,9 +22,9 @@
         <footer id="kontakt" class="contact-footer">
             <div class="footer-text">
                 <span id="footer-text">
-                    © <span id="year">{$year}</span>
-                    <a href={resolve("/")} class="footer-author">EncryptSL</a> •
-                    Built with ❤️ by power of lifting
+                    © <span id="year">{year}</span>
+                    <a href={resolve("/")} class="footer-author">EncryptSL</a> • Built
+                    with ❤️ by power of lifting
                 </span>
             </div>
 
